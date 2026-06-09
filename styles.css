@@ -1,0 +1,392 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ── Design tokens ──────────────────────────────────────────────────────────── */
+:root {
+  --yellow:      #FFCB05;   /* Pokémon franchise yellow */
+  --yellow-glow: #c9940044;
+  --red:         #E3350D;   /* Pokéball red */
+  --bg:          #0c0c1a;   /* near-black space blue  */
+  --surface:     #141428;   /* slightly lifted layer  */
+  --card:        #1c1c38;   /* card face              */
+  --well:        #242448;   /* inset / stat boxes     */
+  --border:      rgba(255, 203, 5, 0.10);
+  --text:        #e8e8f0;
+  --muted:       #7878a0;
+  --radius:      14px;
+}
+
+/* ── Base ───────────────────────────────────────────────────────────────────── */
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* ── Header ─────────────────────────────────────────────────────────────────── */
+header {
+  position: relative;
+  background: linear-gradient(160deg, #18001a 0%, #280010 55%, #180018 100%);
+  border-bottom: 2px solid var(--yellow);
+  padding: 1.6rem 2rem;
+  text-align: center;
+  box-shadow: 0 6px 30px rgba(0, 0, 0, 0.6);
+}
+
+
+header h1 {
+  font-size: 2.2rem;
+  font-weight: 900;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--yellow);
+}
+
+header .subtitle {
+  color: rgba(255, 255, 255, 0.45);
+  margin-top: 0.3rem;
+  font-size: 0.82rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.back-btn {
+  position: absolute;
+  left: 1.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  color: var(--yellow);
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  background: rgba(255, 203, 5, 0.08);
+  border: 1px solid rgba(255, 203, 5, 0.25);
+  padding: 0.45rem 1rem;
+  border-radius: 20px;
+  transition: background 0.2s, box-shadow 0.2s;
+}
+
+.back-btn:hover {
+  background: rgba(255, 203, 5, 0.18);
+  box-shadow: 0 0 14px rgba(255, 203, 5, 0.25);
+}
+
+/* ── Grid ───────────────────────────────────────────────────────────────────── */
+main {
+  padding: 2rem;
+}
+
+.pokemon-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+  gap: 1.2rem;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+/* ── Card ───────────────────────────────────────────────────────────────────── */
+.card {
+  position: relative;
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+  border: 1px solid var(--border);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+  overflow: hidden;
+}
+
+/* top-edge highlight line */
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  top: auto;
+  bottom: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 203, 5, 0.35), transparent);
+  transition: bottom 0.22s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(255, 203, 5, 0.32);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55),
+              0 0 0 1px rgba(255, 203, 5, 0.08),
+              0 0 24px rgba(255, 203, 5, 0.07);
+}
+
+.card:hover::before {
+  bottom: calc(100% - 1px);
+}
+
+.card-number {
+  align-self: flex-start;
+  font-family: 'Courier New', monospace;
+  font-size: 0.7rem;
+  color: var(--yellow);
+  opacity: 0.6;
+  letter-spacing: 0.5px;
+}
+
+.card img {
+  width: 105px;
+  height: 105px;
+  object-fit: contain;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.5));
+  transition: transform 0.22s ease, filter 0.22s ease;
+}
+
+.card:hover img {
+  transform: scale(1.1);
+  filter: drop-shadow(0 8px 16px rgba(255, 203, 5, 0.2));
+}
+
+.card h2 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-transform: capitalize;
+  text-align: center;
+  letter-spacing: 0.4px;
+}
+
+.card .types {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* ── Type badge ─────────────────────────────────────────────────────────────── */
+.type-badge {
+  font-size: 0.68rem;
+  padding: 0.18rem 0.58rem;
+  border-radius: 20px;
+  text-transform: capitalize;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 0.3px;
+}
+
+/* ── View Details button ─────────────────────────────────────────────────────── */
+.btn {
+  margin-top: auto;
+  background: var(--yellow);
+  color: #1a1200;
+  border: none;
+  padding: 0.48rem 1.2rem;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  transition: background 0.2s, box-shadow 0.2s;
+  text-decoration: none;
+}
+
+.btn:hover {
+  background: #ffe566;
+  box-shadow: 0 0 14px rgba(255, 203, 5, 0.45);
+}
+
+/* ── Load More ──────────────────────────────────────────────────────────────── */
+.load-more-wrapper {
+  text-align: center;
+  padding: 2.5rem 1rem 1.5rem;
+}
+
+.load-more-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: transparent;
+  color: var(--yellow);
+  border: 2px solid var(--yellow);
+  padding: 0.75rem 2.2rem;
+  border-radius: 30px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  transition: background 0.22s, box-shadow 0.22s, color 0.22s;
+}
+
+.load-more-btn:hover:not(:disabled) {
+  background: var(--yellow);
+  color: #1a1200;
+  box-shadow: 0 0 22px rgba(255, 203, 5, 0.35);
+}
+
+.load-more-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* ── Details page ───────────────────────────────────────────────────────────── */
+.details-container {
+  max-width: 700px;
+  margin: 2rem auto;
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 2rem;
+  border: 1px solid var(--border);
+  box-shadow: 0 0 50px rgba(255, 203, 5, 0.04);
+}
+
+.details-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+}
+
+.details-hero img {
+  width: 190px;
+  height: 190px;
+  object-fit: contain;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.55));
+}
+
+.details-hero h2 {
+  font-size: 1.9rem;
+  font-weight: 900;
+  text-transform: capitalize;
+  letter-spacing: 1px;
+}
+
+.details-hero .types {
+  display: flex;
+  gap: 0.5rem;
+}
+
+/* ── Section label ──────────────────────────────────────────────────────────── */
+.section-title {
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 2.5px;
+  color: var(--yellow);
+  opacity: 0.75;
+  margin-bottom: 0.8rem;
+}
+
+/* ── Stat boxes ─────────────────────────────────────────────────────────────── */
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin-bottom: 1.75rem;
+}
+
+.stat-box {
+  background: var(--well);
+  border-radius: 10px;
+  padding: 0.8rem 1rem;
+  border: 1px solid rgba(255, 203, 5, 0.08);
+}
+
+.stat-box .label {
+  font-size: 0.68rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin-bottom: 0.25rem;
+}
+
+.stat-box .value {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--yellow);
+}
+
+/* ── Abilities ──────────────────────────────────────────────────────────────── */
+.abilities-list {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.75rem;
+}
+
+.ability-badge {
+  background: var(--well);
+  border: 1px solid rgba(255, 203, 5, 0.18);
+  border-radius: 20px;
+  padding: 0.3rem 0.9rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: capitalize;
+  color: var(--yellow);
+  letter-spacing: 0.3px;
+}
+
+/* ── Stat bars ──────────────────────────────────────────────────────────────── */
+.stat-bar-row {
+  margin-bottom: 0.65rem;
+}
+
+.stat-bar-row .bar-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  text-transform: capitalize;
+  margin-bottom: 0.25rem;
+  color: var(--muted);
+}
+
+.bar-track {
+  height: 7px;
+  background: rgba(255, 255, 255, 0.07);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #c49200, var(--yellow));
+  box-shadow: 0 0 8px rgba(255, 203, 5, 0.35);
+  transition: width 0.65s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* ── Loader ─────────────────────────────────────────────────────────────────── */
+.loader {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: var(--muted);
+  padding: 3rem;
+  font-size: 1rem;
+  letter-spacing: 0.5px;
+}
+
+/* ── Type colours ───────────────────────────────────────────────────────────── */
+.type-normal   { background: #7a7a6a; }
+.type-fire     { background: #d06828; }
+.type-water    { background: #4a78d8; }
+.type-electric { background: #b89000; }
+.type-grass    { background: #5a9838; }
+.type-ice      { background: #60a8a8; }
+.type-fighting { background: #a02020; }
+.type-poison   { background: #883090; }
+.type-ground   { background: #9a7820; }
+.type-flying   { background: #7860c8; }
+.type-psychic  { background: #c03070; }
+.type-bug      { background: #789010; }
+.type-rock     { background: #907820; }
+.type-ghost    { background: #503870; }
+.type-dragon   { background: #4820c0; }
+.type-dark     { background: #403020; }
+.type-steel    { background: #6878a0; }
+.type-fairy    { background: #c05890; }
